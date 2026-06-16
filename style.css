@@ -1,0 +1,452 @@
+/* ======================================================
+   Netflix Clone – style.css
+   ====================================================== */
+
+/* ---------- CSS Variables ---------- */
+:root {
+    --red:          #e50914;
+    --red-dark:     #c11119;
+    --black:        #000000;
+    --dark:         #141414;
+    --card-bg:      #2d2d2d;
+    --card-hover:   #414141;
+    --white:        #ffffff;
+    --grey:         #b3b3b3;
+    --divider:      #222222;
+    --font:         'Inter', Helvetica Neue, Helvetica, Arial, sans-serif;
+    --hero-grad:    linear-gradient(to bottom, rgba(0,0,0,.7) 0, rgba(0,0,0,.1) 40%, rgba(0,0,0,.1) 60%, rgba(0,0,0,.85) 100%);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--font);
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; border: none; }
+select { font-family: inherit; }
+ul { list-style: none; }
+
+/* ======================================================
+   HEADER
+   ====================================================== */
+.main-header {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 5%;
+}
+
+.netflix-logo { width: 148px; height: auto; }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Language selector (header) */
+.lang-select {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 4px;
+    padding: 8px 30px 8px 34px;
+    font-size: .875rem;
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23fff' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E"),
+                      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3E%3Cpath d='M8 0a8 8 0 100 16A8 8 0 008 0zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center, left 10px center;
+    background-size: 10px 6px, 14px 14px;
+}
+
+/* Sign In button */
+.btn-signin {
+    background: var(--red);
+    color: var(--white);
+    padding: 7px 16px;
+    border-radius: 4px;
+    font-size: .9375rem;
+    font-weight: 700;
+    transition: background .15s ease;
+}
+.btn-signin:hover { background: var(--red-dark); }
+
+/* ======================================================
+   HERO
+   ====================================================== */
+.hero-bg {
+    position: relative;
+    background-image: url('https://assets.nflxext.com/ffe/siteui/vlv3/a73c4363-1dcd-4719-b3b1-3725418fd91d/fe1147dd-78be-44aa-a0e5-2d2994305a13/IN-en-20231016-popsignuptwoweeks-perspective_alpha_website_large.jpg');
+    background-size: cover;
+    background-position: center;
+    border-bottom: 8px solid var(--divider);
+    min-height: 100vh;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-grad);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8vw 5% 4rem;
+}
+
+.hero-title {
+    font-size: clamp(1.75rem, 5vw, 3.25rem);
+    font-weight: 700;
+    max-width: 800px;
+    margin-bottom: .75rem;
+    letter-spacing: -.5px;
+}
+
+.hero-sub {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    margin-bottom: 1.25rem;
+}
+
+.hero-cta-text {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    margin-bottom: 1rem;
+}
+
+/* ======================================================
+   EMAIL FORM (hero + bottom)
+   ====================================================== */
+.hero-form {
+    display: flex;
+    width: 100%;
+    max-width: 620px;
+    gap: 0;
+}
+
+.float-input {
+    position: relative;
+    flex: 1;
+}
+
+.form-input {
+    width: 100%;
+    height: 56px;
+    padding: 18px 16px 6px;
+    font-size: 1rem;
+    color: var(--white);
+    background: rgba(22,22,22,.7);
+    border: 1px solid rgba(128,128,128,.7);
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    transition: border-color .2s;
+}
+
+.form-input:focus { border-color: rgba(255,255,255,.6); }
+
+.form-label {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: var(--grey);
+    pointer-events: none;
+    transition: top .12s ease, font-size .12s ease;
+}
+
+.form-input:not(:placeholder-shown) ~ .form-label,
+.form-input:focus ~ .form-label {
+    top: 12px;
+    font-size: .75rem;
+}
+
+.btn-cta {
+    background: var(--red);
+    color: var(--white);
+    padding: 0 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0 4px 4px 0;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .15s;
+    min-height: 56px;
+}
+.btn-cta:hover { background: var(--red-dark); }
+.btn-chevron { font-size: 1rem; }
+
+/* ======================================================
+   SECTION DIVIDER
+   ====================================================== */
+.section-divider {
+    height: 8px;
+    background: var(--divider);
+}
+
+/* ======================================================
+   FEATURE ROWS
+   ====================================================== */
+.feature-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    padding: 4.5rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-row.reversed { flex-direction: row-reverse; }
+
+.feature-copy {
+    flex: 1;
+    max-width: 480px;
+}
+
+.feature-copy h2 {
+    font-size: clamp(1.6rem, 3.5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    line-height: 1.15;
+}
+
+.feature-copy p {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+}
+
+.feature-visual {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 560px;
+}
+
+.feature-img { position: relative; z-index: 2; width: 100%; }
+
+/* Embedded video overlays */
+.video-embed {
+    position: absolute;
+    z-index: 1;
+    overflow: hidden;
+}
+.video-embed video { width: 100%; height: 100%; object-fit: fill; }
+
+.tv-embed     { top: 13%; left: 13.5%; width: 73%; }
+.device-embed { top: 10%; left: 18%;   width: 63%; }
+
+/* Download badge */
+.download-badge {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    background: var(--black);
+    border: 2px solid rgba(255,255,255,.2);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 250px;
+    box-shadow: 0 0 40px rgba(0,0,0,.9);
+}
+
+.badge-poster { height: 62px; border-radius: 4px; }
+
+.badge-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.badge-title { font-weight: 700; font-size: .95rem; }
+.badge-status { color: #0071eb; font-size: .85rem; }
+
+/* Animated rings */
+.badge-anim { width: 40px; height: 40px; }
+
+.dl-rings { width: 40px; height: 40px; }
+.ring { fill: none; stroke-width: 3; }
+.ring1 { stroke: #0071eb; animation: pulse 1.5s ease-in-out infinite; }
+.ring2 { stroke: rgba(0,113,235,.4); animation: pulse 1.5s ease-in-out .3s infinite; }
+.ring-center { fill: #0071eb; }
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; r: 15; }
+    50%       { opacity: .3; r: 17; }
+}
+
+/* ======================================================
+   FAQ
+   ====================================================== */
+.faq-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4.5rem 5%;
+    text-align: center;
+}
+
+.faq-heading {
+    font-size: clamp(1.6rem, 3.5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.faq-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 2.5rem; }
+
+.faq-item {}
+
+.faq-q {
+    width: 100%;
+    background: var(--card-bg);
+    color: var(--white);
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    padding: 22px 24px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: background .2s;
+}
+.faq-q:hover { background: var(--card-hover); }
+
+.faq-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-item.open .faq-q { background: var(--card-hover); }
+
+.faq-a {
+    background: var(--card-bg);
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height .35s cubic-bezier(.4,0,.2,1);
+    font-size: clamp(.95rem, 2vw, 1.35rem);
+    border-top: 2px solid var(--black);
+    text-align: left;
+}
+.faq-item.open .faq-a { max-height: 600px; }
+
+.faq-a p { padding: 20px 24px; border-bottom: 2px solid var(--black); }
+.faq-a p:last-child { border-bottom: none; }
+
+.faq-bottom-cta {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    margin-bottom: 1rem;
+}
+
+.bottom-form { margin: 0 auto; }
+
+/* ======================================================
+   FOOTER
+   ====================================================== */
+.main-footer {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3.5rem 5% 2.5rem;
+    color: var(--grey);
+}
+
+.footer-contact {
+    margin-bottom: 1.75rem;
+    font-size: .9375rem;
+}
+.footer-contact a { color: var(--grey); text-decoration: underline; }
+
+.footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 10px;
+    margin-bottom: 2rem;
+}
+.footer-nav a {
+    color: var(--grey);
+    font-size: .8125rem;
+    text-decoration: underline;
+    transition: color .2s;
+}
+.footer-nav a:hover { color: var(--white); }
+
+.footer-lang { margin-bottom: 1.5rem; }
+.footer-lang-select {
+    background: rgba(0,0,0,.6);
+    color: var(--grey);
+    border: 1px solid rgba(128,128,128,.6);
+    border-radius: 4px;
+    padding: 9px 34px 9px 34px;
+    font-size: .875rem;
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23b3b3b3' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E"),
+                      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23b3b3b3'%3E%3Cpath d='M8 0a8 8 0 100 16A8 8 0 008 0zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center, left 10px center;
+    background-size: 10px 6px, 14px 14px;
+}
+
+.footer-region { font-size: .8125rem; }
+
+/* ======================================================
+   RESPONSIVE
+   ====================================================== */
+@media (max-width: 950px) {
+    .feature-row,
+    .feature-row.reversed {
+        flex-direction: column;
+        text-align: center;
+    }
+    .feature-copy { max-width: 100%; }
+    .feature-visual { width: 100%; max-width: 480px; }
+}
+
+@media (max-width: 600px) {
+    .hero-form {
+        flex-direction: column;
+    }
+    .form-input {
+        border-right: 1px solid rgba(128,128,128,.7);
+        border-radius: 4px;
+    }
+    .btn-cta {
+        border-radius: 4px;
+        justify-content: center;
+        min-height: 52px;
+        font-size: 1.2rem;
+    }
+    .footer-nav { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 600px) {
+    .footer-nav { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 900px) {
+    .footer-nav { grid-template-columns: repeat(4, 1fr); }
+}
